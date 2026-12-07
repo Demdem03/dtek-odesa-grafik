@@ -1,0 +1,13 @@
+[Unit]
+Description=DTEK Odesa outage schedule -> Telegram
+After=network-online.target
+
+[Service]
+WorkingDirectory=/opt/dtek-grafik
+ExecStart=/opt/dtek-grafik/venv/bin/python grafik.py
+Restart=always
+RestartSec=30
+User=dtek
+
+[Install]
+WantedBy=multi-user.target
