@@ -33,8 +33,12 @@ jobs:
           LANG_TABLE: uk
           SEND_ON_START: "1"
         run: |
-          if [ -z "$TELEGRAM_BOT_TOKEN" ] || [ -z "$TELEGRAM_CHAT_ID" ]; then echo "No Telegram secrets yet - skipping"; exit 0; fi
-          python grafik.py --once
+          if [ -z "$TELEGRAM_BOT_TOKEN" ] || [ -z "$TELEGRAM_CHAT_ID" ]; then
+            echo "No Telegram secrets yet - render only"
+            python grafik.py --render-only
+          else
+            python grafik.py --once
+          fi
       - name: Save state
         run: |
           git config user.name "grafik-bot"
